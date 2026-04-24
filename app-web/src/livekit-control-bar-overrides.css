@@ -1,0 +1,12 @@
+/* Override LiveKit control bar to white background */
+.lk-control-bar {
+  background: #fff !important;
+  color: #111 !important;
+}
+.lk-control-bar button,
+.lk-control-bar [data-lk-source] {
+  color: #111 !important;
+}
+.lk-control-bar svg {
+  fill: #111 !important;
+}

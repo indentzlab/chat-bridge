@@ -1,0 +1,11 @@
+port: 7880
+
+rtc:
+  port_range_start: 45000
+  port_range_end: 46000
+
+keys:
+  lk_cd9b497e992cc019: 6af54de64a645c3c4ec357f66011b8a2ea9570293594180b
+
+logging:
+  level: info

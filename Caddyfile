@@ -1,0 +1,11 @@
+{$LIVEKIT_DOMAIN} {
+    reverse_proxy livekit:7880
+}
+
+{$API_DOMAIN} {
+    reverse_proxy backend:8000
+}
+
+{$APP_DOMAIN} {
+    reverse_proxy webapp:80
+}

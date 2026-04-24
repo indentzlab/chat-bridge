@@ -1,0 +1,33 @@
+client_id = "replace_with_real_client_id"
+name = "chat-bridge"
+application_url = "https://chat-bridge.example.com"
+embedded = true
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-01"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/uninstalled"]
+  uri = "/webhooks/app/uninstalled"
+
+  [[webhooks.subscriptions]]
+  topics = ["app/scopes_update"]
+  uri = "/webhooks/app/scopes_update"
+
+  [[webhooks.subscriptions]]
+  compliance_topics = ["customers/redact", "customers/data_request", "shop/redact"]
+  uri = "/webhooks/privacy"
+
+[access_scopes]
+scopes = "read_products,read_themes,write_themes,read_customers"
+
+[auth]
+redirect_urls = ["https://chat-bridge.example.com/auth/callback"]
+
+[app_proxy]
+url = "https://chat-bridge.example.com/apps/chat-bridge"
+subpath = "chat-bridge"
+prefix = "apps"

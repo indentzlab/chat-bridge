@@ -1,0 +1,57 @@
+services:
+  livekit:
+    image: livekit/livekit-server:latest
+    command: --config /config.yaml
+    restart: unless-stopped
+    ports:
+      - "7881:7881"
+      - "45000-46000:45000-46000/udp"
+    volumes:
+      - ./config.yaml:/config.yaml
+    networks:
+      - livekit-network
+
+  backend:
+    build:
+      context: ./app-backend
+    restart: unless-stopped
+    networks:
+      - livekit-network
+
+  webapp:
+    build:
+      context: ./app-web
+      args:
+        VITE_API_BASE: "https://${API_DOMAIN}"
+    restart: unless-stopped
+    networks:
+      - livekit-network
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      - LIVEKIT_DOMAIN=${LIVEKIT_DOMAIN}
+      - API_DOMAIN=${API_DOMAIN}
+      - APP_DOMAIN=${APP_DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - livekit
+      - backend
+      - webapp
+    networks:
+      - livekit-network
+
+networks:
+  livekit-network:
+    driver: bridge
+
+volumes:
+  caddy_data:
+  caddy_config:
